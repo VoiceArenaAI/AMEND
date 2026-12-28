@@ -1,6 +1,6 @@
 [project]
 name = "amend-va"
-version = "0.2.2"
+version = "0.3.0"
 description = "AMEND and Zero Error Rate: an LLM-judge minimum-edit metric for dictation tools"
 readme = "README.md"
 license = "Apache-2.0"
