@@ -74,6 +74,26 @@ Only sentence-level punctuation at the start or end of a word is removed (`. , ;
 | `It's 24.9% APR, about $1,450/month (roughly).` | `it's 24.9% apr about $1,450/month roughly` |
 | `Wait... what? — no, it's fine.` | `wait what no it's fine` |
 
+## Relaxed AMEND and relaxed ZER
+
+A supporting pair of scores computed from the **same judge outputs**, with no new LLM call. A change the judge made is not
+counted when the tool's words were already the same as what the speaker said or meant (a filler they really said, a judge
+over-edit), differ only in spacing/case/accents/symbols, are a sound-alike person name or email username (`Rohitt` vs
+`Rohit`), or an equivalent file extension (`tif` vs `tiff`). Wrong words, wrong numbers, misspelled brands and code terms,
+emails in spoken form and dropped content still count.
+
+```bash
+pip install "amend-va[relaxed]"
+```
+
+```python
+from amend import relaxed_char_edits
+relaxed, chars, strict = relaxed_char_edits(draft, fixed, spoken, intended, ents=[("Rohit", "person_name")])
+```
+
+Full rules, how each score is calculated, and examples: [`docs/RELAXED.md`](docs/RELAXED.md). Code:
+[`src/amend/relaxed.py`](src/amend/relaxed.py); set-level script: [`examples/relaxed_score.py`](examples/relaxed_score.py).
+
 ## Installation
 
 Requires Python 3.11+.
