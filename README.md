@@ -37,7 +37,7 @@ Two numbers summarise a set of drafts:
   ```
 
   Pooling means long drafts weigh more than short ones, as with corpus-level WER and TER.
-- **ZER (Zero Error Rate)**: the share of drafts that needed zero edits, i.e. drafts the user could send as-is. Higher is better.
+- **ZER (Zero Edit Rate)**: the share of drafts that needed zero edits, i.e. drafts the user could send as-is. Higher is better.
 
 Character edits are used rather than word edits because they track the user's typing effort: fixing "test" to "tests" costs 1 character, not a whole word.
 
